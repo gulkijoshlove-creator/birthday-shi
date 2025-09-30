@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sush's 17 already!!??💖</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff0f6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #ffb3c6;
+      padding: 20px;
+      font-size: 2em;
+      font-weight: bold;
+      color: #7a003e;
+    }
+    nav {
+      background: #ffd6e8;
+      padding: 10px 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav button {
+      background: #ff8fab;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    nav button:hover {
+      background: #ff5c8a;
+    }
+    .section {
+      display: none;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #ffd6e8cc;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #ff8fab66;
+    }
+    .section.active {
+      display: block;
+    }
+    h2 {
+      color: #7a003e;
+      margin-bottom: 15px;
+    }
+    button.action-btn {
+      background: #ff8fab;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      margin: 15px 0;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button.action-btn:hover {
+      background: #ff5c8a;
+    }
+    .open-when-list {
+      list-style-type: none;
+      padding: 0;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .open-when-list li {
+      background: #fff0f6;
+      margin-bottom: 10px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 4px #ff8fab88;
+    }
+    .open-when-content {
+      margin-top: 15px;
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 0 8px #ff8fabcc;
+      color: #7a003e;
+      font-style: italic;
+      min-height: 80px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 0 5px #ff8fab99;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .memory-timeline {
+      max-width: 600px;
+      margin: 0 auto;
+      padding-left: 10px;
+      border-left: 3px solid #ff8fab;
+      text-align: left;
+      color: #7a003e;
+    }
+    .memory-event {
+      margin: 15px 0;
+      padding-left: 15px;
+      position: relative;
+    }
+    .memory-event::before {
+      content: '';
+      position: absolute;
+      left: -11px;
+      top: 10px;
+      width: 12px;
+      height: 12px;
+      background: #ff5c8a;
+      border-radius: 50%;
+    }
+    #triviaButtons button {
+      margin: 8px;
+      min-width: 90px;
+    }
+    @media(max-width: 640px) {
+      nav {
+        flex-direction: column;
+      }
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>Sush's 17 already!!??💖</header>
+
+<nav>
+  <button onclick="showSection('openWhen')">📬 Open When Letters</button>
+  <button onclick="showSection('trivia')">🧠 Bestie Trivia Quiz</button>
+  <button onclick="showSection('countdown')">⏳ Countdown + Memory Lane</button>
+  <button onclick="showSection('gallery')">🖼️ Scrapbook/Gallery</button>
+  <button onclick="showSection('compliments')">💖 Compliment Generator</button>
+  <button onclick="showSection('carepackage')">🎁 Care Package</button>
+  <button onclick="showSection('whoSaidIt')">🎮 Who Said It? Game</button>
+</nav>
+
+<section id="openWhen" class="section">
+  <h2>📬 Open When Letters</h2>
+  <ul class="open-when-list">
+    <li onclick="showOpenWhenContent('sad')">Open when you’re sad</li>
+    <li onclick="showOpenWhenContent('miss')">Open when you miss me</li>
+    <li onclick="showOpenWhenContent('birthday')">Open on your birthday</li>
+    <li onclick="showOpenWhenContent('hate_me')">Open when you hate me</li>
+  </ul>
+  <div id="openWhenContent" class="open-when-content">Click a letter to read it!</div>
+</section>
+
+<section id="trivia" class="section">
+  <h2>🧠 Bestie Trivia Quiz</h2>
+  <div id="triviaQuestion">Click "Start Quiz" to begin!</div>
+  <div id="triviaButtons">
+    <button class="action-btn" onclick="startTrivia()">Start Quiz</button>
+  </div>
+  <div id="triviaResult" style="margin-top:15px;"></div>
+</section>
+
+<section id="countdown" class="section">
+  <h2>⏳ Countdown + Memory Lane</h2>
+  <div>
+    <strong>Days until we see each other again:</strong>
+    <div id="countdownDays" style="font-size:2em; margin: 10px 0;"></div>
+  </div>
+  <h3>Memory Lane</h3>
+  <div class="memory-timeline" id="memoryTimeline"></div>
+</section>
+
+<section id="gallery" class="section">
+  <h2>🖼️ Scrapbook/Gallery</h2>
+  <div class="gallery" id="galleryPhotos"></div>
+  <div id="photoStory" style="margin-top:15px; color:#7a003e; font-style: italic;"></div>
+</section>
+
+<section id="compliments" class="section">
+  <h2>💖 Compliment Generator</h2>
+  <button class="action-btn" onclick="generateCompliment()">Click me for love!</button>
+  <div id="complimentBox" style="margin-top:15px; font-size:1.3em;"></div>
+</section>
+
+<section id="carepackage" class="section">
+  <h2>🎁 Your Virtual Care Package</h2>
+  <div class="care-item">
+    <h3>🎶 A Playlist for You</h3>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX3rxVfibe1L0" width="300" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+  <div class="care-item">
+    <h3>📸 A Happy Gif</h3>
+    <img src="https://media.giphy.com/media/3oKIPwoeGErMmaI43C/giphy.gif" width="200" alt="Happy gif"/>
+  </div>
+  <div class="care-item">
+    <h3>💌 A Note</h3>
+    <p>You are one of the best things happened to me. I'm so lucky to have you🥹💖</p>
+  </div>
+</section>
+
+<section id="whoSaidIt" class="section">
+  <h2>🎮 Who Said It?</h2>
+  <div id="quoteBox">Click "Start" to begin!</div>
+  <div id="quizButtons">
+    <button class="action-btn" onclick="startWhoSaidIt()">▶️ Start</button>
+  </div>
+</section>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  const openWhenLetters = {
+    sad: 'Hey cutie, ...',
+    miss: 'Hey you, ...',
+    birthday: 'Happy birthday baby, ...',
+    hate_me: "tf how dare u open this u aint allowed to hate me evr shutup!!!"
+  };
+  function showOpenWhenContent(key) {
+    document.getElementById('openWhenContent').textContent = openWhenLetters[key];
+  }
+
+  const triviaQuestions = [
+    { question: "What's my favorite snack😋?", options: ["Chips", "Chocolate", "You"], answer: 2 },
+    { question: "Where did we first meet😘?", options: ["School", "Party", "Online"], answer: 0 },
+    { question: "What's the easiest thing to annoy u💀👍🏻?", options: ["not pick ur call", "call u when sleeping", "debate ur every statement"], answer: 1 },
+  ];
+  let triviaIndex = 0;
+  let triviaScore = 0;
+  function startTrivia() {
+    triviaIndex = 0;
+    triviaScore = 0;
+    document.getElementById('triviaResult').textContent = '';
+    showTriviaQuestion();
+  }
+  function showTriviaQuestion() {
+    if (triviaIndex >= triviaQuestions.length) {
+      document.getElementById('triviaQuestion').textContent = `Quiz finished! You scored ${triviaScore} out of ${triviaQuestions.length}. 🎉`;
+      document.getElementById('triviaButtons').innerHTML = '<button class="action-btn" onclick="startTrivia()">Try Again</button>';
+      return;
+    }
+    const q = triviaQuestions[triviaIndex];
+    let html = `<p><strong>${q.question}</strong></p>`;
+    q.options.forEach((opt, i) => {
+      html += `<button class="action-btn" onclick="checkTriviaAnswer(${i})">${opt}</button>`;
+    });
+    document.getElementById('triviaQuestion').innerHTML = html;
+    document.getElementById('triviaButtons').innerHTML = '';
+  }
+  function checkTriviaAnswer(choice) {
+    if (choice === triviaQuestions[triviaIndex].answer) triviaScore++;
+    triviaIndex++;
+    showTriviaQuestion();
+  }
+
+  const nextMeetDate = new Date('2026-05-01');
+  const memories = [
+    { date: '2022-11-27', text: 'First time we met at ur place🚴‍♀' },
+    { date: '2023-06-04', text: 'the moment u told me abt shifting📲' },
+    { date: '2023-07-18', text: 'my 15th birthday🫂' }
+  ];
+  function updateCountdown() {
+    const now = new Date();
+    const diff = nextMeetDate - now;
+    const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    document.getElementById('countdownDays').textContent = daysLeft > 0 ? daysLeft : 0;
+  }
+  function showMemories() {
+    const container = document.getElementById('memoryTimeline');
+    container.innerHTML = '';
+    memories.forEach(m => {
+      const el = document.createElement('div');
+      el.className = 'memory-event';
+      el.textContent = `${m.date}: ${m.text}`;
+      container.appendChild(el);
+    });
+  }
+  updateCountdown();
+  showMemories();
+
+  const galleryImages = [
+    { src: 'https://i.imgur.com/6Y8Xk9V.jpg', story: "the building has more light than my life day!?🤩" },
+    { src: 'https://i.imgur.com/n9t6fOY.jpg', story: "Our epic random meet or the first one😛" },
+    { src: 'https://i.imgur.com/NTi9ZRc.jpg', story: "ur farewell day ofc😒" }
+  ];
+  function showGallery() {
+    const gallery = document.getElementById('galleryPhotos');
+    gallery.innerHTML = '';
+    galleryImages.forEach((img, i) => {
+      const image = document.createElement('img');
+      image.src = img.src;
+      image.alt = 'Bestie pic ' + (i + 1);
+      image.onclick = () => {
+        document.getElementById('photoStory').textContent = img.story;
+      };
+      gallery.appendChild(image);
+    });
+  }
+  showGallery();
+
+  const compliments = [
+    "I swear sush I'll repeat it for the 100th time but no one can ever replace u",
+    "You arnt a frnd nor family but a habit,fr",
+    "the 10/10 chic idk how i pulled in my life😘",
+    "How are you real? like fr me in different font",
+    "I have grown up w u, u have been my baby, my partner in crime, my safe place, my mom...",
+    "hut bc i cant tareef more ho gaya aaj ka quota"
+  ];
+  function generateCompliment() {
+    const comp = compliments[Math.floor(Math.random() * compliments.length)];
+    document.getElementById('complimentBox').textContent = comp;
+  }
+
+  const quotes = [
+    { text: "I just had a crying session...", author: "sush" },
+    { text: "apne sleepover tak lavanya...", author: "siya" },
+    { text: "That shitass fucking uncle can't separate us", author: "sush" },
+    { text: "random realization, I can never find u in anyone...", author: "siya" }
+  ];
+  let whoIndex = 0;
+  function startWhoSaidIt() {
+    whoIndex = 0;
+    document.getElementById('quizButtons').innerHTML = `
+      <button class="action-btn" onclick="guessWho('sush')">sush</button>
+      <button class="action-btn" onclick="guessWho('siya')">siya</button>`;
+    showQuote();
+  }
+  function showQuote() {
+    if (whoIndex >= quotes.length) {
+      document.getElementById('quoteBox').textContent = "Game over! Thanks for playing 💖";
+      document.getElementById('quizButtons').innerHTML = `<button class="action-btn" onclick="startWhoSaidIt()">Play Again</button>`;
+      return;
+    }
+    document.getElementById('quoteBox').textContent = `"${quotes[whoIndex].text}"`;
+  }
+  function guessWho(person) {
+    if (person === quotes[whoIndex].author) {
+      alert('Correct! 🎉');
+    } else {
+      alert(`Oops! It was ${quotes[whoIndex].author}.`);
+    }
+    whoIndex++;
+    showQuote();
+  }
+</script>
+
+</body>
+</html>
